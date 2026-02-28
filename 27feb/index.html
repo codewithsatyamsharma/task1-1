@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTrack | Freelance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>ProTrack</h2>
+            <nav>
+                <button onclick="filterProjects('all')">All Projects</button>
+                <button onclick="filterProjects('Active')">Active</button>
+                <button onclick="filterProjects('Completed')">Completed</button>
+            </nav>
+            <div class="stats">
+                <p>Total Revenue: <span id="total-revenue">$0</span></p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Client Projects</h1>
+                <button class="btn-primary" onclick="toggleModal()">+ Add New Project</button>
+            </header>
+
+            <div id="project-grid" class="project-grid">
+                </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Project Details</h3>
+            <form id="project-form">
+                <input type="hidden" id="edit-index">
+                <input type="text" id="client-name" placeholder="Client Name" required>
+                <input type="text" id="project-title" placeholder="Project Title" required>
+                <input type="number" id="budget" placeholder="Budget ($)" required>
+                <select id="status">
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" onclick="toggleModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
